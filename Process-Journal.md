@@ -151,3 +151,26 @@ I think that makes the most sense. In which case there would be _one_ level per 
 That also sounds "easy" to make, and kind of worthwhile.
 
 So that's what we're making. Then we turn out attention to !Tanks! after that. (not-tanks).
+
+---
+
+## 2018-01-27 17:21, in which I reflect on the hyper-formal approach to Directional Light
+
+This evening I followed through on the discussion above to build a scene that works with the parameters of Directional Light. I tried two approached
+
+- _Jump cuts_ where target parameters are randomised for "all" properties of a directional light (including cookies, though I'm not so sure about them) and they are jumped to on a specific interval, regenerated, and so on. It yields a deeply frenetic and kind of visually upsetting experience.
+
+- _Lerping_ between random parameter sets. Smoother, lets you see things like shadows travel across the structures. Satisfying in that it captures the "analog" nature of the parameters.
+
+The question here is what technique (including techniques untried or un-thought-of) make the most sense/communicate the best in terms of the core idea of a formal exploration of a specific ontological entity (Light) and a specific expression of that entity (Directional Light).
+
+- Lerping feels meaningful in terms of making visible the continuity of the properties. Jump cuts are pretty striking, though, and allow for extreme juxtapositions.
+- The profusion of parameters is daunting - changing them all at once (whether lerping or jumping) is pretty confusion and busy - there's shadows moving, light levels changing, shadows jumping, colours shifting, cookies appearing and disappearing, and so on. it's a lot to take in and perhaps too much to take in in a way that feels meaningful?
+
+You _could_ change them one at a time (in a sense this would be like the kinds of realtime manipulations you can perform in the editor itself actually, which might be a nice metaphorical way of thinking about this? Thinking about these things as miniature acts of design?). In that way you might have it randomly choose a parameter, then choose a random amount of time to lerp to a random target value. That would have the appearance of these things being adjusted by some kind of "intelligence"? You'd have more of a sense of being inside a still-in-progress development where it's trying to get something "right"?
+
+Changing them one at a time might help a bit more in terms of comprehending them.
+
+This also opens up the possibility that one would also _display_ the parameter being edited live on the screen somewhere, like a subtitle, including the actual current value of the parameter as it changes, even a little slider or something as it changes... that could be kind of beautiful to look at?
+
+Okay I think that's the next approach to this. Okay. That's a good place to go from here.
