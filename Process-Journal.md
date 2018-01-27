@@ -24,3 +24,130 @@ _The conceptual setup_
 More "serious" right now is the state of the conceptual setup of the project. I've been doing a lot (and I do mean a _lot_) of writing about it, but never quite nailing down what the parameters are for making variations. The idea of manifestos has been kind of helpful within this, and I think I've genuinely done some good work in terms of grappling with a bunch of the attendant issues, but it's definitely still... difficult.
 
 I will write more about this later - I don't have the headspace right now.
+
+---
+
+## 2018-01-27 12:06, in which I tackle the conceptual side for the umpteenth time, resulting in the realisation this is two games: tanks!es and !tanks! (or tanks!?)
+
+The core problem with the project has never been the technology (however painful it has been), it's always the question of concept.
+
+There are two "big ideas" fighting for supremacy it seems
+
+- A conversation with the ontological materials of Unity
+- A conversation "about" Tanks! probably including violence as a "concern"
+
+It has felt on many occasions like doing _both_ of these becomes problematic.
+
+- The ontological conversation feels as though it needs something extremely formal in order to really be true to its nature. That would be a series of very strict alterations to Tanks! that focus on the qualities of the ontological entity in question (e.g. Light). That is, what happens with _no light_, what happens with reflective materials, and so on. The problem here is that "what happens?" question seems quite flaccid. The design seems absent in this conversation and it becomes "just" manipulations of technical details in service of nothing?
+
+- The Tanks!/Violence conversation feels important, but also an easy way to slide into cliche or cheap ideas. The kind of "ha ha, you can't kill each other" idea feels trite at this point. (Note, though, that the students in CART 415 are often working around ideas of non-violence or other-than-violence very successfully - it's not that it can't be done, but the many small variations versions feels like it misses out on subtlety.)
+
+Emblematic of this problem has been the name itself actually. Tanks!es: Light skews hard to the ontological side and really makes no sense in terms of the conversation idea other than variation.
+
+__!Tanks!?__
+
+I've been wondering about positioning the game in terms of _negation_. Then I could call the game !Tanks!, pronounced Not-Tanks!. Negation is a more formal way of having a design conversation on top of the ontology stuff. How can the ontological materials be used to _negate_ the original game in some way. Not necessarily as a _commentary_ on violence so much as a conversation with the material of the game itself.
+
+A risk with this is that it's perhaps to _easy_ to negate a game? And it's questionable whether it's interesting to do so. It does evoke something like Greimas and the semiotic square which could be a powerful and interesting theoretical basis? Not just pure contradiction but negation and non-contradiction?
+
+__Idea complexity, metaphor, design__
+
+An oddness here is that I suspect a more formal approach (say negation plus ontology) will give me a firmer footing but quite likely won't allow for the more metaphorical versions of the game? Like, would the _A little privacy_ game about having sex in the shadows make sense as a "negation"? I suppose it would, but there's a sensation of it possibly being _over-elaborate_ in the context of more formal experimentation? And if the negation is more about transforming war into love(making) I'm not seeing where Light comes in specifically - you could do a more more direct version of this that doesn't emerge from Light.
+
+Design "inspired by" the ontological entity leads to more creative potential, but strays from a strict approach to the work. Design strictly adhering to a formal system resolves that, but may well lose the potential for interesting and insightful design.
+
+__What is the most important thing to me here?__
+
+The most important thing is to feel that I am pursuing a _conversation with materials_ with _each of the ontological entities_ of Unity.
+
+I chose Tanks! as a base platform because it's representative of entirely straight design and thus in a sense comes across (to me) as a kind of _neutral platform_ to work on top of.
+
+Part of the problem of Tanks! specifically is its obvious non-neutrality in terms of my personal design and ethical beliefs, creating a tension I have been (semi-consciously) trying to resolve by destroying or "commenting on" the base game through the conversation.
+
+In dealing with ontological entities in Unity there is a key difference between _what that entity can mean/signify_ (e.g. Light can mean goodness, heaven, performance, the passage of time) and _how that entity affects gameplay/function_ (e.g. Light can increase or reduce visibility, make it selective).
+
+There is a tendency to think that _the more formal approach centres on function and not signification_, but as I write this I don't know if I believe it.
+
+__The technical and the aesthetic__
+
+This feels like me circling back to my original position that the ontological entity can be considered metaphorically, functionally, etc. without penalty.
+
+Is it "just" that a collection can have both coexisting? There can be variations which are purely addressing formal characteristics of Light (no light, maximum light, fog, torchlight) and variations that are addressing signification and metaphor (walking into the light, do not go gentle into that good night, the light of a tv screen with a tank watching tanks).
+
+The extremities and demonstrations of function and parametrisation of an ontological entity (like Light) are important for demonstrating ranges of capacity of the engine in a "neutral" setting (the base game).
+
+The metaphorical explorations of the ontological entity reach more for implications and meaning of the ontological entity and how the base game/components can shift in meaning through a (primary) focus on it.
+
+__The technical__
+
+Is it possible that you would even have a single variation that focuses on exploring the various affordances available on a timer? Like a cycle through ten second experiences of different parameterisations of the lighting of the existing game? No light, moving directional light of varying brightness, ambient life cycling colours, etc.? Even procedural variations on those lights? (Would you make a variation of parameterisation for _each light that already exists_? e.g. for the shell light, the sun, the ambient, the particle effects? Or for each possible form of light the game could involve? In which case absent lights like a spotlight are brought in? Fog is brought in? But no area lights, no probes - they don't work in my setup.)
+
+Note that there _isn't_ a video player in the core game for example, so there are instances where you can't just make variations on existing components, you have to figure out how to position them in the scene and _then_ display their possible variations.
+
+So for light it's Ambient, Directional, Point, Spot, Fog, for example. Those can be explored through their parameterisation. The only kind of lights that aren't there are Spot and Fog, so you would need a way to include them in a "neutral"(??) way and then run through their parameterisation?
+
+__Is this two games?__
+
+Do we have
+
+_Tanks!es_ with variations on every ontological entity? Literally a "tech demo" of the engine itself? Perhaps each category has a game and within that it cycles through parameterisations? Or every subcategory does that? And where possible it's about parameterising the existing materials? Not quite sure how to divide up this pie.
+
+_!Tanks!_ which uses the same ontological affordances but uses them to jump into negations, contradictions, problematisations of the original Tanks! via metaphor and actual design? (e.g. Into the light, do not go gentle, make-out-not-war, and so on?) Or frankly _doesn't_ even do that in terms of the ontology? But I feel like it _should_ because this is still another way of being in conversation with those ontological materials?
+
+I feel like there's a perverse pleasure to _Tanks!es_ and just repeating the same game but being focused on the engine itself, breaking the idea of a consistent world? Plausibly you could have the Atari style thing of flipping through the different "channels" of the game.
+
+I think it's okay if _!Tanks!_ doesn't explicitly leverage the ontology in its packaging - like it doesn't need to have subsections according to the ontology, even if that's the actual design stance I take behind the scenes. Whereas _Tanks!es_ would wear that on its sleeve, the sectioning and game titles would explicitly revolve around the technical categories.
+
+__It seems to be two games.__
+
+I'm more and more comfortable with the idea that this is two games. The next question is which am I actually working on? I suppose the answer is "both to some extent" given that they begin with the same materials. But I still need the active project itself to be identified, and it makes sense to me that it would be _Tanks!es_ that I'm working on first because it's more of a frank engagement with the tools and would put me in a better position to then approach the similar task metaphorically etc..
+
+__Tanks!es__
+
+Questions that arise once we acknowledge this as a "purely" technical conversation with materials:
+
+- Is this a series of separate games or one game with a menu system?
+- Is there a separate game per base concept (Light, Camera, Effect, ...) with a collection of approaches to the subconcepts involved (e.g. for Light we have the kinds of lights, fog, ambient, etc.)?
+- Is there one mega-game which displays variations of all possible entities at once?
+- Is there the half-way zone where Light is a single "level" that cycles through the various parameterisations of the subsidiary parts?
+
+My inclination is toward individual levels tackling individual elements to the extent that they can be addressed. So you have
+
+- Light (Spotlight, Point light, Directional light, Fog, Ambient light...)
+- Camera (Perspective, Orthographic, Don't Clear, Viewport, ...)
+- 3D Object (Sphere, Cube, Cyllinder, Plane, ... Ragdoll, Wind Zone, Tree, Terrain, ...)
+- Effect (Particle System, Trail, Line)
+- UI (etc.)
+- Audio (Source, Reverb Zone, Mixer, Effects)
+
+In which case I get the sense that it's better to have separate builds for each concept. Tanks!es: Light, Tanks!es: Camera, Tanks!es: Audio. Because otherwise we might have a pretty overwhelming menu system? Or perhaps not, maybe the menu system is fine.
+
+Further to this, it's not impossible this could be a real time thing in which you allow the player to alter the parameters or to turn specific elements on and of during a single version of play? Or that there is a randomising element involved such that each time you play you get some set of elements and parameters?
+
+__So there's a format question__
+
+There's a serious question in here of just how you format the possibilities because there is
+
+- The presence/non-presence of a specific entity (spotlight, slider, whatever)
+- The parameterisation of that entity (brightness, angle, range)
+- The possibility of multiple simultaneous entities [leaning to no here because I think it muddied the waters?]
+
+This returns us to the question of intent.
+
+__Intent__
+
+Let's circle back to our original idea.
+
+The project is a _conversation with materials_ where the materials are the _ontological entities_ of the Unity game engine. The fact the game we use is Tanks! is, in this sense, kind of irrelevant except as something which throws into relief the presence/(absence?)/alteration of ontological entities.
+
+But there's a lurking question here around the interest value of such an experiment. Yes I can do it (with some more thought), but what would be the benefit/interest in experiencing the game that results? You'd be offered the same game over and over again with variations on a specific element and as such have your attention drawn to that element.
+
+__Approach__
+
+To draw attention it would be important to either _randomise_ the parameterisation or to _change it during play_ I suspect, and probably the later to avoid cases that are too similar to the original. So a Fog level would have the fog tick through different possible forms of fog every n seconds (n=10?). And as you "played" you would necessarily spend more time noticing and negotiating with the changing imagery of the level rather than the game itself.
+
+I think that makes the most sense. In which case there would be _one_ level per specific idea (Fog, Directional Light) and their parameters would be all randomly set every n seconds, resulting in new visual/kinetic/audio understandings of the underlying game. Or rather than stable nature of the underlying game allows for the perception.
+
+That also sounds "easy" to make, and kind of worthwhile.
+
+So that's what we're making. Then we turn out attention to !Tanks! after that. (not-tanks).
