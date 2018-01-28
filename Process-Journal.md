@@ -186,3 +186,66 @@ Okay I think that's the next approach to this. Okay. That's a good place to go f
 - Many of the entities can be thought of as transforms and (maybe) bounding boxes, but not all of them - tricky to draw 'gizmos' for things like lights, cameras, and other things?
 
 That's it for now!
+
+---
+
+## 2018-01-28 12:08, in which I get more detailed about the requirements of this representation of parameter changes issue
+
+I'm currently pretty sold on the idea that what should happen during play is
+
+- an _entity is added_ if relevant (e.g. Wind Zone)
+- an _individual entity_ is selected (if relevant)
+- a _parameter_ is selected
+- a _target value_ is generated
+- the parameters is _lerped_ to the target value over time
+- repeat
+
+__Adding entities?__
+
+One 'solution' to entities that don't already exist in the game is to add a completely vanilla one ahead of time (utter default settings) and then manipulate that. That might be more acceptable and feels pretty neutral as an act? (Though I guess you can query whether or not the interactions/relationships between multiple instances of an ontological entity are vital to understanding? Could be.)
+
+__Selecting entities?__
+
+- Need to be able to know all possible entities to select (relevant where there are multiple, e.g. 3D objects!)
+- Need to be able to _indicate the selection_? You could not do this, but it seems like it could be disorienting to the player.
+  - A "simple?" option would be to indicate selection textually if entities in the game have unique names or ids? (Ideally names)
+  - The more complex visual approach would be to create a bounding box around the selected entity where relevant (though some entities, like a directional light, don't seem like they would have that?)
+
+__Selecting parameters?__
+
+- Need to know all parameters < this seems like something you would hard code?
+- Need to be able to indicate the selected parameters < presumably text on the screen with the parameter name?
+- Need to know the type of the parameter (float, texture, bool, enum)
+- Is it desirable to break all possible parameters down to their smallest unit? (e.g. ColorHSV can break into three floats, so can rotation, there are also parameters that have literally no effect like the rotating around z for a directional light? Though that affects subsequent rotations I suppose. Gimbal lock? Fuck off.)
+
+__Target value?__
+
+- This is based on the type chiefly of course
+- But there's an open question here concerning whether I should delimit possible ranges? There are a lot of "uninteresting" possibilities for, for instance, the x position of the transform, since the vast majority will position an object off camera
+- The problem is that the "true" version of this would be to not worry about that, but the result would be everything pretty swiftly vanishing, rather than visibly changing
+- Seems like I need to specific delimits for at least some things, avoiding it where possible, and ideally having a strong answer for the 'why' (e.g. it should be possible to go off camera, but once off camera there's no point in going further?)
+
+__Lerp__
+
+- Need to do the correct lerp for type
+- Seems like should choose a random speed of lerping as well, so that there's a more procedural and 'human'/designer feeling... not having everything moving at the same speed
+- Some kind of UI indication of the lerp as it happens is important
+  - Base case is just a textual representation (a float changing, a bool flipping)
+  - But something like a slider would be a good representation for a float for example and would evoke the UI of the underlying engine to an extent...
+
+__Repeat__
+
+- It goes on forever.
+
+__Systematised?__
+
+- Is this the kind of thing where I should be building some generic system that lerping arbitrary values and displaying arbitrary UI elements on screen to reflect them?
+- It's perhaps the case I should do a specific version for Light and then see whether I can reverse engineer something successfully generic?
+- Generic would be particularly great for things like random selection? An array of a parent class using polymorphism to select specific subtypes which can then set target values, display, and lerp on their own under generic control?
+- Kind of makes sense in my head for the moment, though sounds like a lot of subclassing? Or is it just a single subclass per type? How do you convey which parameter they access and alter though? Sounds weird. JavaScript would be okay with the ability to do kind of array style access of parameter names, but here I don't know?
+
+__Research__
+
+- IDs for elements and whether can get them as text (ideally with the actual name of the element?)
+- Bounding boxes in debug style (have seen information about this)
+- Addressing parameters based on a string of their name?
