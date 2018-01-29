@@ -249,3 +249,31 @@ __Research__
 - IDs for elements and whether can get them as text (ideally with the actual name of the element?)
 - Bounding boxes in debug style (have seen information about this)
 - Addressing parameters based on a string of their name?
+
+---
+
+## 2018-01-28 20:09, in which I try to think through the one-parameter-at-a-time version of this thing
+
+- If I was to handle one parameter at a time I need to be able to _randomly select_ the parameter during runtime.
+- One option would be a giant switch statement that handles each specific case, that could be the easiest and would certainly "just work" but it's pretty fragile in terms of making changes?
+- Another option would be to (somehow) store parameter names in an array, choose them, and then call an associated method that would act on that named parameter... then you could hypothetically have one method per _type_ rather than a method per parameter? So a LerpColor a LerpFloat and so on, with specified limits etc. as needed? The method would set a target value (in the range, and then lerp the specific parameter to that value, hopefully while also handling UI display appropriate to that type (e.g. a slider for a float, a name for an enum, a set of RGB values (sliders?) for a color, a texture name for a text, a true/false and checkbox for a bool?...))
+- The beauty there potentially would be maybe being able to have a separate class that handles displaying and lerping those types which could be then used throughout the game, rather than level specific sets of methods?
+- Buuuut my head keeps bouncing off this
+- I've been looking into various Reflection abilities in C# that seem to make some of this possible in terms of pulling out getters and setters for specific properties... I understand a few of these things now.
+- I really didn't expect to be thinking about Reflection, but here we are
+- So would it be like
+
+```
+[
+  ["color", "LerpColor", [0.0f, 100f]],
+  ["intensity", "LerpFloat", [0.0f, 10f]],
+  ["rotation", "LerpAngle", [0, 360]],
+  ["shadows", "LerpEnum", [Hard, Soft, None]],
+  ["shadowNormal", "LerpFloat", [0.0f, 2.0f]]
+]
+```
+
+- No not really because you can't have arrays like that in C#, that would be some JS shit
+- Could be just arrays of strings?
+- ["shadows","LerpEnum","ShadowType.Hard","ShadowType.Soft",...]?
+- Maybe that could work? Something to try.
