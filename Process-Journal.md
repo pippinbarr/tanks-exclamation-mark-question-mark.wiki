@@ -277,3 +277,38 @@ __Research__
 - Could be just arrays of strings?
 - ["shadows","LerpEnum","ShadowType.Hard","ShadowType.Soft",...]?
 - Maybe that could work? Something to try.
+
+---
+
+## 2018-01-31 17:24, in which I reflect on the state of the code, CART 415's reaction, and next steps
+
+So I did get the reflection stuff working to a point where I have this capability with Directional Light
+
+- The code can randomly choose any float based parameter, select a random target, and then lerp that parameter to the target, all based on a relatively simple data structure representing the parameter name, and the min and max values, along with the idea of a specific 'selection' for the manipulation.
+
+This means that current the lerping is happening on a parameter by parameter basis rather than all at once, which is what I _assumed_ I wanted because it felt truer to the human experience of changing parameters and observing their effects.
+
+_However_ when I showed this version (as well as other versions involving jumping between parameter sets or lerping between all parameters at once) to the class, it was pretty clear than the one-by-one lerping was a touch underwhelming, however sophisticated its lerping code. Some of this may simply involve the fact that colour and transform aren't being manipulated in this situation, however? Those are two of the most dramatic parameters.
+
+There were a bunch of suggestions from the students, including the ideas of
+- Player-controlled parameters (e.g. sliders that the player can manipulate)
+- Representing the parameters with sliders but having all the sliders present at once for a kind of visual confusion that backgrounds the actual game (and to some extent even the actual effect of the sliders)
+- Having a combination in which the player can adjust the sliders in _competition_ with the random agent
+- Having the sliders/parameters be adjusted indirectly through the motion of human (and AI?) tanks in the scene
+- Having pre-determined parameter sets to lerp toward rather than having it be totall arbitrary all the time
+
+These are all ways to make the experience more _dynamic_ in terms of the relationship between parameter and effect, which does seem necessary.
+
+_However_ (again), I also want to remind myself and stay true to the kind of formality I see as underlying the work, which is a kind of purist manipulation of parameters in the game such that the (sort of) arbitrariness of the parameterisation makes sense (and also perhaps the ways in which the available ranges of parameters are kind of strange (like who ever has as intensity 100f light?)). On that front I'm reluctant to have player control of the parameters - it strikes me as being too close to the actual act of making a game and feels distracting from the idea of parameters as arbitrary (it would be too tempting to construct meaningful parameter sets?). And I'm similarly reluctant to make a designerly _choice_ ahead of time of pre-defined parameter sets that are "interesting" - again, that seems to move away from the arbitrariness argument... the kind of "neutral" stance that random numbers can take toward the parameters.
+
+I _do_ wonder, however, why I feel it's necessary to move away from lerping all parameters simultaneously. There's no clear reason for this other than a separation of disctinct parameters so the player/user can understand such parameters exist? A computer agent does _need_ to adjust one parameter at a time? And, again, the visual effect here might be underwhelming in a way that means that multiple parameters is "better"?
+
+But one of the reason it think I was drawn to the one-at-a-time is the relative simplicity of the UI add-on for showing what's happening. Obviously you can see the actual impact, but I also have this idea that you would see a second-order representation of what is changing - such as text listing the parameter and object and its changing value (or a slider, say, representing that). That's fine for one parameter at a time, but would clearly get out of hand if you do all at once (and you're talking about 10-50 parameters (particle systems, for example, have a truly insane number of parameters available to them!)).
+
+One option/compromise would be to display them all but to have that take place in a _separate_ pane of the interface, so that it's not overlayed on the game itself? The problem is it starts to pull me into user-interface design issue I don't particularly want to be involved in?
+
+A "simpler" solution could be to adjust the parameters much faster... like one second per lerp, say, so that you have drastic effects in small amounts of time, but don't change more than one thing at once? Could even make an argument for randomly adjusting all the parameters exactly one before cycling back to re-adjust any of them? That way you're guaranteed to see the more "interesting" (obvious) ones in a short space of time? Or even 0.5seconds? Etc.
+
+I think I need to try that one-by-one mode _first_ before I start commiting to any idea of adjusting multiple parameters individually, just to dodge the potential UI nightmare. If I need to face the UI nightmare I will.
+
+Next task, then: add remaining lerp functions and associated data into the existing directional light and play with one-by-one timings/configurations to see if there's something stimulating.
