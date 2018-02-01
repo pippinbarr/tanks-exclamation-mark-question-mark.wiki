@@ -312,3 +312,47 @@ A "simpler" solution could be to adjust the parameters much faster... like one s
 I think I need to try that one-by-one mode _first_ before I start commiting to any idea of adjusting multiple parameters individually, just to dodge the potential UI nightmare. If I need to face the UI nightmare I will.
 
 Next task, then: add remaining lerp functions and associated data into the existing directional light and play with one-by-one timings/configurations to see if there's something stimulating.
+
+---
+
+## 2018-02-01 11:55, in which I write about progress in lerping code and thoughts on artificially adding objects (or not)
+
+__Lerp code__
+
+I got my lerping working for
+
+- floats
+- enums
+- colours
+- rotations (Quaternion)
+
+I feel quite proud of myself in terms of the genericity of the code and conquering things like the enums. Also set it up so it can select an arbitrary instance in the scene of a specific type and then work on that, so the door is open toward cases where you want to tweak parameters on any of a number of instances (e.g. 3D objects will be big for this).
+
+__Now with colour and rotation__
+
+Now that I've added colour and rotation to the lerps for the directional light (and also, actually the shadow mode and render mode), it feels much more dramatic to look at. I have the interval really tiny, admittedly, but it doesn't feel dull. The text-only display is pretty bland so still need to think about how to display that.
+
+It seems more okay to do one parameter at a time rather than multiple. Will continue to monitor that though.
+
+__Added objects?__
+
+A big question I'm still on is whether or not I should be _adding_ entities to the basic game in order that they be there to parameterize. That is, there are no _trees_ in the game, so do I add a tree? There are no _wind zones_ in the game, so do I add a wind zone? And on and on. There's no _video_ of any kind... and so on.
+
+My default assumption had been _yes_ for this. Because I wanted to give that experience of the parameterisation of _all_ possible entities. But I'm less certain about it now just because it feels a bit inelegant to just drop random things into the scene like that, quite disruptive and strange.
+
+On the other hand, disruptive and strange is not the worst thing. I guess the thing to think about is the strategy for how this happens. If, as I've been leaning, it's each super category that has its own scene in the game with parameterisation, then I'd have to add a spotlight to the light scene, for instance. And in the 3D object I'd have to add, presumably, a sphere, a cube, a cyllinder, and so on.
+
+At which point you start to ask: well, when do you add them? Right at the beginning? Is there a random chance of adding one of these entities as opposed to changing the parameters of something already present? How do you set the likelihood of adding a new thing versus adding something else? And what about weird shit like whether or not something should have a rigidbody? (I guess here we need to just instantiate things with whatever their default shit is?)
+
+So, I can see how a version of 3D object (it stands out to me) could cycle around between
+- Choosing an existing 3D object (a mesh, say) and altering parameters for a while, then switching - or even just one parameter
+- Spawning a new 3D object (a sphere, say) and doing parameters on that
+
+What the fuck would this look like? Should each _instance_ have its own busy little parameter changing script? Perhaps it should actually.
+
+So I suppose the thing to try next is:
+
+- Create a point light script and attach to the prefab of the shell (which has a pointlight)
+- Create an ambient light script
+- Create a super script that occasionally decides whether to add one of the light types (or should it only ever add a spotlight? or??? Seems it has to be arbitrary, in which case you just might not get a spotlight for a while?)
+- Or do you just add every type right at the start that isn't already present and then go from there? Interesting question.
