@@ -381,3 +381,22 @@ This requires serious consideration. This is manifesto territory I suppose.
 Is the "completely insane" model of change, where it looks whacky and clearly unpleasant/disorienting the "best" way of drawing attention to the artificiality of these parameters? Or is it secretly overly sensationalist and thus actually distracting from the purity of the idea?
 
 More news at 6.
+
+---
+
+# 2018-02-07 16:21, in which I'm still thinking about the player experience of the ontology via lerping
+
+- The completely insane version where you lerp every parameter at once is very _dramatic_ in terms of showing you what it's doing. But it becomes impossible to also expose the actual parameter in a human readable form, because it's all of them.
+- The one-by-one approach works, but there are various "uninteresting" parameters that don't impact on the scene, so that you end up not really seeing anything actually happen. It's more "honest" and allows you to actually create some kind of UI indication of the parameter changing to highlight it's happening. (Notably shadow bias and shadow normals and so on are totally uneventful. But maybe that's also important/okay? I'm trying to be honest about the parameters right?)
+- Occurs to me that one way to avoid a key problem would be to lerp parameters _away_ from their value and then back to where it is by default? So shadows would be turned off in the sequence, but turned back on at the end. The light would lerp to a weird colour, then back to the default. The angle would lerp away and then back, and so on? That would have more of a "look, I'm showing you what this parameter does in this scene" effect.
+- But it would also lack a kind of cumulative madness that would satisfy me.
+- But yes, there's an appeal to the computer kind of studiously _demonstrating_ the different effects of the parameters. "Look, I'm changing the colour now. Now I'm changing the angle of the light. Now I'm turning on and off the shadows a few times. Etc. etc."
+- That seems quite 'pure' while also giving some kind of guarantee you don't let the randomness leave you in states where a bunch of other changes become totally non-visible (e.g. you rotate the light such that it's night with no shadows, then proceed to do a bunch of shit with shadows)
+- Will it feel too dry if there's no cumulative weirdness with parameters?
+- Wish I could have a computer voice announcing the different changes as they happened.
+- How would this fit when you're lerping the point lights of shells? it's so rapid as to be basically invisible during play. Maybe for such impermanent elements you constantly lerp parameters for an invisible version and apply those specific parameters to the extant ones each frame? So there's a 'platonic' version (basically the prefab) which you manipulate. Could be some hideous performance hit I'm not thinking about properly, but maybe it's okay.
+
+So, to do:
+- Create a version that lerps away and back
+- Create a version that has a 'platonic point light' being consistently lerped in the background and work out how to apply its parameters to instantiated pointlights on shells
+- Contemplate how you would display these things as UI
