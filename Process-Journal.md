@@ -416,3 +416,50 @@ So that felt good but then
 Anyway, I feel like I'm getting my ass handed to me. On the plus side the lerping of the audio, notably the pitch, was pretty fun and successful, so that's not the end of the world at least? But jesus fucking christ this is rough and difficult stuff. Ouch. Owch. ooouuuuuuccchchhchchchchchchchfuckckckckckckkcckck.
 
 Okay, well, keep trying? I guess so. Jesus. Learning anyway. I'm learning. Don't like it, but I'm learning.
+
+---
+
+# 2018-02-16 14:22, in which I attempt to lay down the law about a specific plan for just making this fucking thing
+
+So guess what, it's been a week since my last confession. I have a new plan. It may or may not make sense but this is it:
+
+- Screw any kind of generics and trying to make beautiful consistent reusable code.
+- Make specific lerpers for each kind of thing I want to lerp (directional light, ambient light, point light, audio source, 3D object, particle system...)
+- Work out how to draw GL lines on screen to act as selection markers for specific objects on the screen (including invisible objects like lights)
+- Lerp a single selection and parameter at a time, fairly rapidly, with selection and parameter indicated on screen
+- Make them cumulative so that there's a sense of entropy involved
+- That's it
+
+That is the simplest version I can think of of this whole parameter-oriented thing. It should be pretty clear what it's about: selecting elements of the world and altering them. It should communicate that it's about the underlying reality (and fragility) of the game. It should impact gameplay relatively swiftly. It should be possible to bulldoze through a lot of this with specialised code rather than fretting about generalising and reflection.
+
+The big questions I can see that may cause trouble:
+
+- Scheduling which object and which parameter
+  - There needs to be a manager taking care of selection and lerping (perhaps the simplest thing it to have an array of every single lerpable object in the scene and just iterate through that?)
+- The question of fleeting objects like shells (and associated model, lighting, particle effects, and SFX) < they barely exist long enough to adjust even one parameter, which may or may not make any difference at all, such that they will tend to appear unaffected or simple not be selected disproportionately
+  - A 'solution' to this was the idea of changing a 'platonic' version of these things (an ur-shell that is part of the changes and which is used to instantiate new shells instead of the prefab) - but it's a little unclear why this would be the approach - each _instance_ in the scene is a game object, including the fleeting ones. If I went with the prefab idea it would be: a) fake underneath (I wouldn't be altering the prefab) and b) would mean this should apply to the tanks and various buildings as well
+  - And argument _for_ that is the idea that these things _are_ created from a single source and that changing all instances of a prefab at once is a kind of emphasis on the idea of artificiality too? So all the tanks change simultaneously for instance. But it wouldn't have the kind of strange asymmetry that seems intuitively appealing...
+  - Alongside this is the frank and honest acknowledgment that I've had _no_ luck actually implementing this idea of changing a 'prefab' underneath in the first place (though I can see how I'd do it if I simple changed the instantiation code in the actual game itself - is that cheating or simple acceptable as a way of indicating what's happening?)
+  - The prefab thing feels like it doesn't make sense, I'm sorry.
+  - Well unless it's that any change that happens to be applied to an instantiated prefab... no that doesn't make sense
+  - And if so I'd be sacrificing: basically everything to do with shells and explosions entirely. Which would lose a lot of potentially magnificent particle effect weirdness? But the alternative is changing all tanks and all cargo places at the same time... which is also HARD to indicate with the GL lines idea of selection... you're not selecting an instance (or not always) but rather a platonic ideal of one, which doesn't exist...
+  - Unless in selecting an object that comes from a prefab you show selecting _that_ one, but affect all prefabs in the scene? OR we go with the idea that only prefabs that were instantiated later would be affected... so tanks WOULDN'T change...? BUT they would... and it's weird because there are multiple tanks, but a shell exists in its own moment...
+
+ANSWER: Start by going only with _instances_, suffer the fact that it means shells and explosions are immune to change (more or less) and see what that's like. If it then seems like a requirement to explore 'prefab based' parameters, then go there at that point.
+
+So:
+
+- A manager selects an instance of a game object (light, camera, 3D object, particle system, canvas)
+  - This will involve thought about drilling down to child objects too they need to be selectable, but maybe you start at the top level and then possibly select a child?
+- It tells that object to lerp a parameter
+- Repeat
+- Ideally, then, you would _dynamically_ select from the current set of instances in the scene, rather than maintaining an array since certain objects are added and subtracted over time
+- You need to handle the case where the object you're working with is destroyed (shells, tanks)
+- Need to indicate selection with GL
+- Need custom lerpers attached to _every_ object in the scene and anything instantiable
+
+Question: If you select a 3D object, what are the lerpable elements? Transform of course. Mesh renderer? Rigidbody?
+
+Thing: The things you actually lerp are parameters on Components, so is the real thing about what Components these things represent? Light, Camera, Mesh Renderer, Transform, Rigidbody, Audio Source, Particle System, Text, Slider, ... is it plausible to just grab all those things? How expensive is that to do once per lerp?
+
+Find out.
