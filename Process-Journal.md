@@ -491,3 +491,33 @@ Fuck knows what this leads to, but it definitely feels like it's on more solid g
 So, current mood = optimism.
 
 At some point I need to write something about the nature of seeing my CART 415 students' inspiring work around more expressive prototypes and how that's kind of sucking my will to tackle that angle on this larger project. Interesting experience.
+
+---
+
+# 2018-02-18 11:22, in which I reflect on adding Transform and progress in general
+
+I added a Transform lerper today. Two things come out of that
+
+_It looks amazing when it happens_. Although I didn't see it as often as I'd have liked, the couple of instances where some mesh got selected and transformed relative to its parent looked pretty amazing - like a piece of the tank suddenly levitating into the sky, or a tank rotating so it's face down in the dirt.
+
+_It doesn't come as much as I'd have thought_ OR _it gets quickly obscured_. There's a kind of power hierarchy of effects. Some things affect everything on the screen, like the camera, whereas some might be very subtle (like a single rotation of a single mesh). It means that if the viewport resizes, for instance, all bets are off. The drastic impacts are pretty satisfying, but I suspect they're too impactful too quickly, and don't leave enough time to sit with the accumulating effects on the game.
+
+As such I imagine that, as above, it seems like the right thing to do is have a restricted cumulative effect for each format - a particular distance it's allowed to move in one lerp, and then I should be able to tweak that so it's less completely insane so quickly.
+
+I was thinking last night it might be possible to make a 'rigorous'ish approach to this if I determine it in terms of percentages of some drastic effect? Like the viewport can change by 10% each time, say? A position can change by up to one unit?
+
+Should I restrict position/scale/rotation to only affect a single axis at a time for something more measured? Probably not necessary? But certainly the amount needs to be restricted.
+
+Remaining elements to target are:
+
+- UI elements (that's just text, canvas, and slider in this game I believe)
+- Particle Systems (this seems fucking huge)
+- Mesh filters (fun because you can change the actual mesh)
+- Mesh renderers (includes materials)
+- Materials? (Can you edit them live? Should you? Do they fuck the underlying game?)
+- Box colliders (boring because invisible, but still okay?)
+- Rigidbody
+
+So that's a few more to go yet, but they seem kind of doable.
+
+The other big thing is switching to a system of specifically smaller-scale cumulative effects, rather than a random value in a (large) range that you specifically target. Rather: what it is now plus a smaller random amount. Think that will play much nicer.
