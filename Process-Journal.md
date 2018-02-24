@@ -652,3 +652,27 @@ There are still things that break this rule that I can't help - notable invisibl
 Overall, though, a cumulative approach, where each 'step' of change is within limits that seek to make sure the change is at a scale the player can perceive (again, where applicable), feels like the strongest approach.
 
 And so I shall proceed. I'll get what I feel is a good version of that done today and then be able to show it to my class for feedback on Monday.
+
+---
+
+# 2018-02-24 12:56, in which I have a release candidate and a few niggles here and there
+
+I've implemented all the additive versions of everything, including introducing a range to clamp to where it makes sense.
+
+I ran a high-speed version of the game with 0.1-0.25 second max timing and it was madness in a very pleasant and aesthetic way. Game remained pretty playable, with the 'usual' floating tanks, misaligned UI and so on. A mess, but a nice mess.
+
+A question remains concerning what it's like at slower rates of change. They're needed to make things like changing transforms fun to watch rather than teleportations/snapping. But then they 'waste time' on invisible parameters.
+
+I guess I big question is whether I go back through and prune parameters that done really change anything, now that I've kind of done that implicitly for some stuff anyway. Like, the colliders? Although they're kind of good because they change the terrain itself in a strange way that's pleasingly off.
+
+Surprised how powerful the rigid body constraints are, by the way. Really weird when you can only drive in a single 2D line across the screen.
+
+Basically I think it's really to show to the class and get some feedback.
+
+Not 100% happy with the title/startup process, but on the other hand it's pretty true to the original game, so not clear that I should mess with it. It's inelegant, that's all.
+
+I suppose a weird possibility is to have a further title screen up front that gives the title and controls, and then cut to the game without a title in the traditional mode. That might be better actually now I think about it, quite like that.
+
+Pippin Barr presents... Tanks!?... instructions... then cut to the game proper.
+
+Though one nice thing about the current setup is that it's lerping away _while you read the instructions_ which means there's some work up front which is pretty fun. A 'solution' could be to have the 'serious' title shit happening over the top of the game so it's kind of already fucked? Or at least start the fucking on a slowish fade-in or something? So you get an intimation of what's happening before the gameplay properly starts? Possibilities there perhaps...
